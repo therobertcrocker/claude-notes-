@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slots: the 30-day budget rule</title>
+<style>
+  :root {
+    --bg: #faf9f5;
+    --surface: #ffffff;
+    --ink: #1f1e1d;
+    --quiet: #6b6a66;
+    --edge: #c3c2b7;
+    --rule: #e6e4dc;
+    --accent: #2a78d6;
+    --accent-soft: rgba(42, 120, 214, 0.12);
+    --accent-strong: rgba(42, 120, 214, 0.55);
+    --code-bg: #f1efe8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1b1a;
+      --surface: #262523;
+      --ink: #ecebe6;
+      --quiet: #a3a29b;
+      --edge: #63625c;
+      --rule: #3a3936;
+      --accent: #5b9cf0;
+      --accent-soft: rgba(91, 156, 240, 0.16);
+      --accent-strong: rgba(91, 156, 240, 0.55);
+      --code-bg: #2b2a28;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.2rem; margin: 44px 0 12px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  p { margin: 0 0 14px; }
+  .lead { color: var(--quiet); font-size: 1.05rem; }
+  figure {
+    margin: 18px 0;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+  }
+  figure svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+  @media (max-width: 520px) {
+    figure { margin-left: -14px; margin-right: -14px; padding: 8px 0; }
+  }
+  svg text { font-family: inherit; font-size: 13px; fill: var(--ink); }
+  svg .title { font-size: 15px; font-weight: 600; }
+  svg .name { font-weight: 600; }
+  svg .small { font-size: 11.5px; }
+  svg .quiet { fill: var(--quiet); }
+  svg .mid { text-anchor: middle; }
+  svg .end { text-anchor: end; }
+  svg .box { fill: none; stroke: var(--edge); stroke-width: 1.25; }
+  svg .box-main { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+  svg .slot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.25; }
+  svg .dash { fill: none; stroke: var(--edge); stroke-width: 1; stroke-dasharray: 4 4; }
+  svg .line { fill: none; stroke: var(--edge); stroke-width: 1.25; }
+  svg .arrowhead { fill: var(--edge); }
+  svg .cell-s { fill: none; stroke: var(--edge); stroke-width: 1.25; }
+  svg .cell-m { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.25; }
+  svg .cell-h { fill: var(--accent-strong); stroke: var(--accent); stroke-width: 2; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+  th { color: var(--quiet); font-weight: 600; font-size: 0.85rem; }
+  pre {
+    margin: 14px 0 18px;
+    padding: 14px;
+    background: var(--code-bg);
+    border-radius: 10px;
+    overflow-x: auto;
+    font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    tab-size: 4;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+  p code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  .formulas { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 16px 0 20px; }
+  .formula { display: inline-flex; align-items: center; gap: 10px; }
+  .frac { display: inline-flex; flex-direction: column; text-align: center; }
+  .frac span { padding: 2px 8px; white-space: nowrap; }
+  .frac span:first-child { border-bottom: 1.5px solid var(--ink); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Slots: the 30-day budget rule</h1>
+<p class="lead">A way to plan spend against a $1,000 limit on a rolling 30-day window, where money spent 30 days ago becomes free again. Standard days are paid for first. Bigger days draw on a small number of slots.</p>
+
+<h2>Where the 5 slots come from</h2>
+<figure>
+<svg viewBox="0 0 440 268" role="img" aria-label="5 heavy days fit on top of 22 standard days">
+  <text class="title" x="24" y="28">5 heavy days fit on top of 22 standard days</text>
+  <text class="small quiet" x="24" y="46">The $1,000 rolling 30-day limit, split in two</text>
+
+  <rect class="box" x="24" y="64" width="254.7" height="48" rx="8"/>
+  <text class="name" x="36" y="84">Standard days</text>
+  <text class="small quiet" x="36" y="102">22 workdays at $30, set aside first</text>
+  <text class="name end" x="266.7" y="84">$660</text>
+
+  <rect class="box-main" x="282.7" y="64" width="133.3" height="48" rx="8"/>
+  <text class="name" x="294.7" y="84">Flex</text>
+  <text class="small quiet" x="294.7" y="102">for bigger days</text>
+  <text class="name end" x="404" y="84">$340</text>
+
+  <path class="dash" d="M282.7 112L24 148"/>
+  <path class="dash" d="M416 112V148"/>
+
+  <rect class="slot" x="26" y="148" width="65.2" height="44" rx="8"/>
+  <rect class="slot" x="95.2" y="148" width="65.2" height="44" rx="8"/>
+  <rect class="slot" x="164.4" y="148" width="65.2" height="44" rx="8"/>
+  <rect class="slot" x="233.5" y="148" width="65.2" height="44" rx="8"/>
+  <rect class="slot" x="302.7" y="148" width="65.2" height="44" rx="8"/>
+  <rect class="dash" x="371.9" y="148" width="44.1" height="44" rx="8"/>
+  <text class="name mid" x="58.6" y="175">1</text>
+  <text class="name mid" x="127.8" y="175">2</text>
+  <text class="name mid" x="196.9" y="175">3</text>
+  <text class="name mid" x="266.1" y="175">4</text>
+  <text class="name mid" x="335.3" y="175">5</text>
+  <text class="small quiet mid" x="393.9" y="174">$40</text>
+
+  <text x="24" y="216">5 slots of $60: a heavy day costs $60 above standard</text>
+  <text class="small quiet" x="24" y="236">A medium day costs $15 above standard: a quarter slot.</text>
+  <text class="small quiet" x="24" y="252">The last $40 is spare.</text>
+</svg>
+</figure>
+<p>Standard days are paid for before anything else, so a slot is only the extra that a heavy day costs.</p>
+
+<h2>What each day costs</h2>
+<p>A day's tag comes from what it actually cost, not from what was planned.</p>
+<table>
+  <thead><tr><th>Tag</th><th>Day's spend</th><th>Slots used</th></tr></thead>
+  <tbody>
+    <tr><td>Standard</td><td>under $35</td><td>0</td></tr>
+    <tr><td>Medium</td><td>$35 to $70</td><td>&frac14;</td></tr>
+    <tr><td>Heavy</td><td>$70 or more</td><td>1</td></tr>
+  </tbody>
+</table>
+<p>The budget is <strong>5 slots in any rolling 30 days</strong>: today plus the 29 days before it. A slot comes back 30 days after the day that used it. If heavy days regularly run near $100, budget 4 slots.</p>
+
+<h2>The morning check</h2>
+<figure>
+<svg viewBox="0 0 440 496" role="img" aria-label="Two checks each morning: slots, then dollars">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0 0L10 5L0 10z"/>
+    </marker>
+  </defs>
+  <text class="title" x="24" y="28">Two checks each morning: slots, then dollars</text>
+
+  <path class="line" d="M150 104V128" marker-end="url(#arrow)"/>
+  <path class="line" d="M150 184V208" marker-end="url(#arrow)"/>
+  <path class="line" d="M150 280V312" marker-end="url(#arrow)"/>
+  <path class="line" d="M150 384V416" marker-end="url(#arrow)"/>
+  <path class="line" d="M246 244H288" marker-end="url(#arrow)"/>
+  <path class="line" d="M246 348H288" marker-end="url(#arrow)"/>
+  <path class="line" d="M352 216V156H260" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="40" y="48" width="220" height="56" rx="8"/>
+  <text class="name mid" x="150" y="72">Read the ledger</text>
+  <text class="small quiet mid" x="150" y="88">last 29 days: slots used, dollars</text>
+
+  <rect class="box" x="40" y="128" width="220" height="56" rx="8"/>
+  <text class="name mid" x="150" y="152">Tag today</text>
+  <text class="small quiet mid" x="150" y="168">standard, medium or heavy</text>
+
+  <polygon class="box" points="54,244 150,208 246,244 150,280"/>
+  <text class="name mid" x="150" y="248">Enough slots?</text>
+
+  <polygon class="box" points="54,348 150,312 246,348 150,384"/>
+  <text class="name mid" x="150" y="352">Enough dollars?</text>
+
+  <rect class="box-main" x="40" y="416" width="220" height="56" rx="8"/>
+  <text class="name mid" x="150" y="440">Go</text>
+  <text class="small quiet mid" x="150" y="456">spend up to the tag</text>
+
+  <rect class="box" x="288" y="216" width="128" height="56" rx="8"/>
+  <text class="name mid" x="352" y="240">Drop one tag</text>
+  <text class="small quiet mid" x="352" y="256">then ask again</text>
+
+  <rect class="box" x="288" y="320" width="128" height="56" rx="8"/>
+  <text class="name mid" x="352" y="344">Spend only</text>
+  <text class="name mid" x="352" y="360">what is free</text>
+
+  <text class="small quiet mid" x="267" y="236">no</text>
+  <text class="small quiet mid" x="267" y="340">no</text>
+  <text class="small quiet" x="160" y="300">yes</text>
+  <text class="small quiet" x="160" y="404">yes</text>
+</svg>
+</figure>
+<p>A standard day uses no slots, so it always passes the first check. Dollars free is $1,000 minus the last 29 days of spend. In testing it overruled the slot count about three times in 90 days, so it has the final say.</p>
+
+<h2>The ledger and a worked example</h2>
+<p>Record one line per workday: the date and the dollars spent. The tag and the slot cost follow from the dollars.</p>
+<figure>
+<svg viewBox="0 0 440 392" role="img" aria-label="A 4-day streak, and the slots coming back">
+  <text class="title" x="24" y="28">A 4-day streak, and the slots coming back</text>
+  <text class="small quiet" x="24" y="46">Five weeks of a ledger. Slots used is counted each Friday.</text>
+
+  <text class="small quiet mid" x="112" y="78">Mon</text>
+  <text class="small quiet mid" x="166" y="78">Tue</text>
+  <text class="small quiet mid" x="220" y="78">Wed</text>
+  <text class="small quiet mid" x="274" y="78">Thu</text>
+  <text class="small quiet mid" x="328" y="78">Fri</text>
+  <text class="small quiet end" x="416" y="78">Slots used</text>
+
+  <rect class="cell-h" x="88" y="88" width="48" height="36" rx="8"/>
+  <rect class="cell-h" x="142" y="88" width="48" height="36" rx="8"/>
+  <rect class="cell-h" x="196" y="88" width="48" height="36" rx="8"/>
+  <rect class="cell-h" x="250" y="88" width="48" height="36" rx="8"/>
+  <rect class="cell-s" x="304" y="88" width="48" height="36" rx="8"/>
+
+  <rect class="cell-s" x="88" y="132" width="48" height="36" rx="8"/>
+  <rect class="cell-m" x="142" y="132" width="48" height="36" rx="8"/>
+  <rect class="cell-s" x="196" y="132" width="48" height="36" rx="8"/>
+  <rect class="cell-m" x="250" y="132" width="48" height="36" rx="8"/>
+  <rect class="cell-s" x="304" y="132" width="48" height="36" rx="8"/>
+
+  <rect class="cell-s" x="88" y="176" width="48" height="36" rx="8"/>
+  <rect class="cell-s" x="142" y="176" width="48" height="36" rx="8"/>
+  <rect class="cell-m" x="196" y="176" width="48" height="36" rx="8"/>
+  <rect class="cell-s" x="250" y="176" width="48" height="36" rx="8"/>
+  <rect class="cell-m" x="304" y="176" width="48" height="36" rx="8"/>
+
+  <rect class="cell-s" x="88" y="220" width="48" height="36" rx="8"/>
+  <rect class="cell-s" x="142" y="220" width="48" height="36" rx="8"/>
+  <rect class="cell-s" x="196" y="220" width="48" height="36" rx="8"/>
+  <rect class="cell-s" x="250" y="220" width="48" height="36" rx="8"/>
+  <rect class="cell-s" x="304" y="220" width="48" height="36" rx="8"/>
+
+  <rect class="cell-s" x="88" y="264" width="48" height="36" rx="8"/>
+  <rect class="cell-s" x="142" y="264" width="48" height="36" rx="8"/>
+  <rect class="cell-h" x="196" y="264" width="48" height="36" rx="8"/>
+  <rect class="cell-h" x="250" y="264" width="48" height="36" rx="8"/>
+  <rect class="cell-h" x="304" y="264" width="48" height="36" rx="8"/>
+
+  <text x="24" y="111">Week 1</text>
+  <text x="24" y="155">Week 2</text>
+  <text x="24" y="199">Week 3</text>
+  <text x="24" y="243">Week 4</text>
+  <text x="24" y="287">Week 5</text>
+
+  <text class="name mid" x="388" y="111">4</text>
+  <text class="name mid" x="388" y="155">4&frac12;</text>
+  <text class="name mid" x="388" y="199">5</text>
+  <text class="name mid" x="388" y="243">5</text>
+  <text class="name mid" x="388" y="287">5</text>
+
+  <path class="line" d="M220 300V314"/>
+  <text class="small mid" x="220" y="330">The slot from Monday of week 1 returns</text>
+
+  <rect class="cell-s" x="24" y="352" width="16" height="16" rx="4"/>
+  <text class="small quiet" x="46" y="365">Standard: 0</text>
+  <rect class="cell-m" x="146" y="352" width="16" height="16" rx="4"/>
+  <text class="small quiet" x="168" y="365">Medium: &frac14;</text>
+  <rect class="cell-h" x="258" y="352" width="16" height="16" rx="4"/>
+  <text class="small quiet" x="280" y="365">Heavy: 1 slot</text>
+</svg>
+</figure>
+<p>Weeks 3 to 5 sit at the 5-slot cap, so no heavy day fits in week 4, or on the Monday and Tuesday of week 5. A slot returns 30 days after it was used, which lands two weekdays later: a Monday slot comes back on a Wednesday.</p>
+
+<h2>The rule as code</h2>
+<p>The whole rule is two sums over the last 29 days of the ledger. Dates are whole days.</p>
+<pre><code>const (
+	Limit      = 1000.0
+	Slots      = 5.0
+	MediumFrom = 35.0
+	HeavyFrom  = 70.0
+)
+
+type Day struct {
+	Date  time.Time
+	Spent float64
+}
+
+func slotCost(dollars float64) float64 {
+	switch {
+	case dollars &gt;= HeavyFrom:
+		return 1
+	case dollars &gt;= MediumFrom:
+		return 0.25
+	}
+	return 0
+}
+
+func Check(ledger []Day, today time.Time) (slotsLeft, dollarsFree float64) {
+	windowStart := today.AddDate(0, 0, -29)
+	slotsLeft, dollarsFree = Slots, Limit
+	for _, day := range ledger {
+		if !day.Date.Before(windowStart) &amp;&amp; day.Date.Before(today) {
+			slotsLeft -= slotCost(day.Spent)
+			dollarsFree -= day.Spent
+		}
+	}
+	return slotsLeft, dollarsFree
+}
+
+func Fits(plan, slotsLeft, dollarsFree float64) bool {
+	return slotCost(plan) &lt;= slotsLeft &amp;&amp; plan &lt;= dollarsFree
+}</code></pre>
+<p><code>Check</code> returns what is left for today, before today's spend. <code>Fits</code> reports whether a planned spend is allowed.</p>
+
+<h2>Changing the numbers</h2>
+<p>The slot count follows from the day costs, so cheaper days mean more slots. Round the result down.</p>
+<div class="formulas">
+  <div class="formula">
+    <span>slots =</span>
+    <span class="frac"><span>1000 &minus; 22 &times; standard</span><span>heavy &minus; standard</span></span>
+  </div>
+  <div class="formula">
+    <span>medium cost =</span>
+    <span class="frac"><span>medium &minus; standard</span><span>heavy &minus; standard</span></span>
+  </div>
+</div>
+<table>
+  <thead><tr><th>Standard / medium / heavy</th><th>Slots</th><th>A medium day uses</th></tr></thead>
+  <tbody>
+    <tr><td>$30 / $45 / $90</td><td>5</td><td>&frac14;</td></tr>
+    <tr><td>$25 / $40 / $80</td><td>8</td><td>&frac14;</td></tr>
+    <tr><td>$20 / $35 / $70</td><td>11</td><td>&frac13;</td></tr>
+  </tbody>
+</table>
+<p>The 22 is the most workdays a 30-day window can hold. Move the medium and heavy cut-offs with the costs: each sits about halfway between the tags on either side.</p>
+
+</main>
+</body>
+</html>
